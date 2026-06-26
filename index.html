@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DataForge AI</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Inter, Arial, sans-serif;
+      background: #f3f5f7;
+      overflow-x: hidden;
+    }
+
+    .page-bg,
+    .features-page,
+    .pricing-page,
+    .footer-page {
+      width: 100%;
+      min-height: 100vh;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 85% 18%, rgba(255, 138, 92, 0.14), transparent 30%),
+        radial-gradient(circle at 10% 82%, rgba(109, 124, 255, 0.13), transparent 32%),
+        linear-gradient(135deg, #f8f9fb, #eef1f5);
+    }
+
+    .page-bg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .page-bg::before,
+    .features-page::before,
+    .pricing-page::before,
+    .footer-page::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background: repeating-linear-gradient(
+        115deg,
+        rgba(20, 20, 20, 0.04) 0px,
+        rgba(20, 20, 20, 0.04) 2px,
+        transparent 2px,
+        transparent 18px
+      );
+      animation: outsideMove 14s linear infinite;
+      opacity: 0.55;
+    }
+
+    @keyframes outsideMove {
+      from { transform: translate3d(0, 0, 0) rotate(0deg); }
+      to { transform: translate3d(-90px, 70px, 0) rotate(4deg); }
+    }
+
+    .hero-shell {
+      width: min(1180px, calc(100vw - 32px));
+      height: min(690px, calc(100vh - 32px));
+      min-height: 620px;
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 46% 54%;
+      background: #2c2c2b;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 34px 90px rgba(20, 20, 20, 0.28);
+      overflow: hidden;
+    }
+
+    .hero-nav {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 70px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      padding: 0 36px;
+      gap: 42px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #ffffff 0%, #858585 42%, #6d7cff 43%, #ff8a5c 100%);
+      position: relative;
+    }
+
+    .logo::after {
+      content: "";
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      right: 5px;
+      bottom: 5px;
+      background: #111111;
+      border-radius: 50%;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.58);
+    }
+
+    .nav-links a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 180ms ease;
+    }
+
+    .nav-links a:hover { color: #ffffff; }
+
+    .signup-btn {
+      margin-left: auto;
+      height: 42px;
+      padding: 0 20px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #ffffff;
+      color: #111111;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .signup-btn:hover {
+      transform: translateY(-2px);
+      background: #f1f1f1;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 3;
+      padding: 122px 36px 54px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .pill {
+      width: fit-content;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      margin-bottom: 54px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 15px;
+      color: #ffffff;
+    }
+
+    .pill-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    h1 {
+      font-size: clamp(50px, 5.6vw, 76px);
+      line-height: 1.08;
+      font-weight: 300;
+      color: #ffffff;
+      margin-bottom: 30px;
+    }
+
+    .headline-main {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .typing-word {
+      display: inline-block;
+      min-width: 198px;
+      color: #ffffff;
+      border-right: 2px solid #ffffff;
+      padding-right: 5px;
+      animation: caretBlink 800ms infinite;
+    }
+
+    @keyframes caretBlink {
+      0%, 45% { border-color: #ffffff; }
+      46%, 100% { border-color: transparent; }
+    }
+
+    h1 em {
+      display: block;
+      font-style: normal;
+      color: rgba(255, 255, 255, 0.38);
+      font-weight: 300;
+    }
+
+    .hero-copy p {
+      max-width: 520px;
+      font-size: 19px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.64);
+      margin-bottom: 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 18px;
+    }
+
+    .btn {
+      height: 52px;
+      padding: 0 28px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.94);
+      color: #111111;
+      font-size: 18px;
+      cursor: pointer;
+      transition: transform 180ms ease;
+    }
+
+    .btn.primary {
+      background: #000000;
+      color: #ffffff;
+      border-color: #000000;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .hero-visual {
+      position: relative;
+      z-index: 2;
+      padding: 86px 36px 40px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .visual-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      background:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(180deg, #d5d3ce, #9b9994);
+      background-size: 8px 100%, 100% 100%;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), 0 24px 70px rgba(0,0,0,.22);
+    }
+
+    .big-sphere,
+    .small-sphere {
+      position: absolute;
+      border-radius: 50%;
+      z-index: 1;
+    }
+
+    .big-sphere {
+      width: 295px;
+      height: 295px;
+      top: 36px;
+      left: 160px;
+      background: radial-gradient(circle at 35% 30%, #ffffff, #bdbdbb 34%, #202020 100%);
+      animation: sphereFloat 5.5s ease-in-out infinite alternate;
+    }
+
+    .small-sphere {
+      width: 188px;
+      height: 188px;
+      top: 215px;
+      left: 82px;
+      background: radial-gradient(circle at 35% 28%, #ffffff, #b8b8b5 34%, #191919 100%);
+      animation: sphereFloatSmall 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes sphereFloat {
+      from { transform: translateY(0) rotate(0deg); }
+      to { transform: translateY(-16px) rotate(10deg); }
+    }
+
+    @keyframes sphereFloatSmall {
+      from { transform: translateY(0) translateX(0); }
+      to { transform: translateY(18px) translateX(14px); }
+    }
+
+    .product-block {
+      position: absolute;
+      right: 28px;
+      top: 158px;
+      width: 500px;
+      height: 330px;
+      z-index: 3;
+      border-radius: 8px;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.24) 1px, transparent 1px),
+        linear-gradient(135deg, #898884, #5a5a58);
+      background-size: 6px 100%, 100% 100%;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.35), 0 30px 80px rgba(0,0,0,.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: cardFloat 5.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes cardFloat {
+      from { transform: translateY(0); }
+      to { transform: translateY(-14px); }
+    }
+
+    .product-name {
+      position: relative;
+      z-index: 5;
+      color: #050505;
+      font-size: 58px;
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+
+    .chip {
+      position: absolute;
+      z-index: 6;
+      width: 100px;
+      height: 70px;
+      left: 50%;
+      top: 66%;
+      transform: translate(-50%, -50%);
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(255,255,255,.92), rgba(170,170,166,.78));
+      border: 1px solid rgba(255,255,255,.75);
+      box-shadow: 0 15px 30px rgba(0,0,0,.18);
+    }
+
+    .features-page,
+    .pricing-page,
+    .footer-page {
+      padding: 95px 16px;
+    }
+
+    .features-inner,
+    .pricing-inner,
+    .footer-inner {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .features-heading,
+    .pricing-heading {
+      max-width: 940px;
+      margin-bottom: 52px;
+    }
+
+    .section-tag {
+      width: fit-content;
+      padding: 10px 20px;
+      margin-bottom: 24px;
+      border-radius: 999px;
+      background: rgba(17, 17, 17, 0.08);
+      color: #111111;
+      font-size: 15px;
+      animation: fadeUp 700ms ease both;
+    }
+
+    .features-heading h2,
+    .pricing-heading h2 {
+      font-size: clamp(50px, 6vw, 88px);
+      line-height: 1.04;
+      font-weight: 300;
+      color: #111111;
+      margin-bottom: 26px;
+      animation: fadeUp 800ms ease both;
+    }
+
+    .features-heading h2 span,
+    .pricing-heading h2 span {
+      display: block;
+      color: rgba(17,17,17,.34);
+      animation: softGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes softGlow {
+      from { opacity: 0.45; }
+      to { opacity: 0.85; }
+    }
+
+    .features-heading p,
+    .pricing-heading p {
+      max-width: 720px;
+      font-size: 21px;
+      line-height: 1.6;
+      color: rgba(17,17,17,.58);
+      animation: fadeUp 950ms ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      min-height: 430px;
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      background: rgba(255,255,255,.76);
+      border: 1px solid rgba(255,255,255,.9);
+      box-shadow: 0 22px 55px rgba(22,25,30,.1);
+      animation: cardReveal 800ms ease both;
+      transition: transform 300ms ease, background 300ms ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .feature-card:nth-child(2) { animation-delay: 100ms; }
+    .feature-card:nth-child(3) { animation-delay: 200ms; }
+    .feature-card:nth-child(4) { animation-delay: 300ms; }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      background: #ffffff;
+    }
+
+    .feature-card::before,
+    .pricing-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(17,17,17,.04) 1px, transparent 1px);
+      background-size: 10px 100%;
+      opacity: .6;
+    }
+
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(26px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .feature-top,
+    .feature-bottom {
+      position: relative;
+      z-index: 2;
+    }
+
+    .feature-number {
+      font-size: 14px;
+      color: rgba(17,17,17,.42);
+      margin-bottom: 22px;
+    }
+
+    .feature-icon {
+      width: 100%;
+      height: 160px;
+      border-radius: 8px;
+      background: #111111;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .feature-icon::before {
+      content: "";
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffffff, #bdbdbb 36%, #202020 100%);
+      animation: miniSphere 3.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes miniSphere {
+      from { transform: translate(-40px, 12px) scale(.82); }
+      to { transform: translate(90px, -12px) scale(.96); }
+    }
+
+    .feature-card h3 {
+      font-size: 27px;
+      line-height: 1.12;
+      font-weight: 500;
+      color: #111111;
+      margin-bottom: 14px;
+    }
+
+    .feature-card p {
+      font-size: 16px;
+      line-height: 1.55;
+      color: rgba(17,17,17,.56);
+    }
+
+    .pricing-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+
+    .pricing-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: flex-end;
+      align-items: flex-end;
+      animation: fadeUp 950ms ease both;
+    }
+
+    .pricing-control-block { display: grid; gap: 8px; }
+
+    .control-label {
+      font-size: 13px;
+      color: rgba(17,17,17,.52);
+      letter-spacing: .02em;
+    }
+
+    .control-group {
+      display: flex;
+      height: 48px;
+      padding: 4px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.82);
+      border: 1px solid rgba(17,17,17,.1);
+      box-shadow: 0 14px 34px rgba(22,25,30,.08);
+    }
+
+    .control-btn {
+      min-width: 92px;
+      height: 38px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: rgba(17,17,17,.58);
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .control-btn.is-active {
+      background: #111111;
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(17,17,17,.22);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .pricing-card {
+      min-height: 520px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      padding: 30px;
+      background: rgba(255,255,255,.78);
+      border: 1px solid rgba(255,255,255,.9);
+      box-shadow: 0 24px 70px rgba(22,25,30,.11);
+      animation: cardReveal 800ms ease both;
+      transition: transform 300ms ease, background 300ms ease;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-10px);
+      background: #ffffff;
+    }
+
+    .pricing-card.featured {
+      background: #111111;
+      color: #ffffff;
+      border-color: rgba(17,17,17,.12);
+    }
+
+    .pricing-card.featured::before {
+      background: linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+      opacity: 1;
+    }
+
+    .plan-badge {
+      position: relative;
+      z-index: 2;
+      width: fit-content;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(17,17,17,.08);
+      color: #111111;
+      font-size: 14px;
+      margin-bottom: 26px;
+    }
+
+    .featured .plan-badge {
+      background: rgba(255,255,255,.14);
+      color: #ffffff;
+    }
+
+    .plan-name {
+      position: relative;
+      z-index: 2;
+      font-size: 30px;
+      font-weight: 500;
+      color: #111111;
+      margin-bottom: 12px;
+    }
+
+    .featured .plan-name { color: #ffffff; }
+
+    .plan-copy {
+      position: relative;
+      z-index: 2;
+      min-height: 74px;
+      color: rgba(17,17,17,.58);
+      font-size: 16px;
+      line-height: 1.55;
+      margin-bottom: 28px;
+    }
+
+    .featured .plan-copy { color: rgba(255,255,255,.62); }
+
+    .price-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .amount {
+      font-size: 58px;
+      line-height: 1;
+      font-weight: 300;
+      color: #111111;
+      letter-spacing: -0.04em;
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+
+    .featured .amount { color: #ffffff; }
+
+    .amount.is-changing {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .period {
+      color: rgba(17,17,17,.48);
+      font-size: 16px;
+      padding-bottom: 8px;
+    }
+
+    .featured .period { color: rgba(255,255,255,.48); }
+
+    .savings-line {
+      position: relative;
+      z-index: 2;
+      min-height: 22px;
+      color: #4f5dff;
+      font-size: 15px;
+      margin-bottom: 28px;
+    }
+
+    .featured .savings-line { color: #ffb199; }
+
+    .plan-list {
+      position: relative;
+      z-index: 2;
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .plan-list li {
+      color: rgba(17,17,17,.62);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .featured .plan-list li { color: rgba(255,255,255,.66); }
+
+    .plan-list li::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-right: 10px;
+      border-radius: 50%;
+      background: #111111;
+    }
+
+    .featured .plan-list li::before { background: #ffffff; }
+
+    .plan-button {
+      position: absolute;
+      z-index: 2;
+      left: 30px;
+      right: 30px;
+      bottom: 30px;
+      height: 52px;
+      border-radius: 6px;
+      border: 1px solid rgba(17,17,17,.12);
+      background: #111111;
+      color: #ffffff;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    .featured .plan-button {
+      background: #ffffff;
+      color: #111111;
+      border-color: #ffffff;
+    }
+
+    .pricing-note {
+      margin-top: 22px;
+      color: rgba(17,17,17,.55);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .footer-page {
+      min-height: auto;
+      padding-top: 90px;
+      padding-bottom: 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.1fr 1.2fr 1.5fr;
+      gap: 58px;
+      padding-bottom: 54px;
+      border-bottom: 1px solid rgba(17,17,17,.12);
+    }
+
+    .footer-col h3 {
+      font-size: 18px;
+      color: #111111;
+      margin-bottom: 24px;
+    }
+
+    .footer-col a,
+    .footer-col p {
+      display: block;
+      color: rgba(17,17,17,.72);
+      text-decoration: none;
+      font-size: 16px;
+      margin-bottom: 16px;
+    }
+
+    .footer-col a:hover { color: #111111; }
+
+    .social-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .social {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #111111;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .mini-badges,
+    .partner-row,
+    .award-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .pay-badge {
+      min-width: 58px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 4px;
+      background: #ffffff;
+      border: 1px solid rgba(17,17,17,.08);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #111111;
+      box-shadow: 0 12px 28px rgba(22,25,30,.06);
+    }
+
+    .partner {
+      font-size: 24px;
+      font-weight: 700;
+      color: #111111;
+    }
+
+    .partner span { color: #6d7cff; }
+
+    .footer-awards {
+      padding: 34px 0;
+      border-bottom: 1px solid rgba(17,17,17,.12);
+      display: flex;
+      justify-content: center;
+    }
+
+    .award {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 230px;
+      font-size: 16px;
+      color: #111111;
+    }
+
+    .award-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: #111111;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .copyright {
+      padding-top: 30px;
+      text-align: center;
+      color: rgba(17,17,17,.68);
+      font-size: 14px;
+    }
+
+    @media (max-width: 1000px) {
+      .hero-shell {
+        height: auto;
+        min-height: auto;
+        grid-template-columns: 1fr;
+      }
+
+      .hero-nav {
+        position: relative;
+        height: auto;
+        padding: 24px;
+        flex-wrap: wrap;
+        gap: 24px;
+      }
+
+      .signup-btn { margin-left: 0; }
+
+      .nav-links {
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+
+      .hero-copy { padding: 60px 24px 36px; }
+      h1 { font-size: 52px; }
+      .hero-visual { padding: 0 24px 28px; }
+      .visual-card { height: 470px; }
+      .product-block { width: 410px; right: 24px; }
+
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pricing-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pricing-top { display: block; }
+      .pricing-controls { justify-content: flex-start; }
+    }
+
+    @media (max-width: 620px) {
+      .hero-shell { width: calc(100vw - 20px); }
+      .headline-main { white-space: normal; }
+      .typing-word { min-width: 155px; }
+      h1 { font-size: 46px; }
+
+      .hero-actions { flex-direction: column; }
+      .btn { width: 100%; }
+
+      .visual-card { height: 380px; }
+      .product-block {
+        width: 310px;
+        height: 230px;
+        top: 115px;
+        right: -24px;
+      }
+
+      .product-name { font-size: 38px; }
+      .big-sphere { width: 220px; height: 220px; left: 120px; }
+      .small-sphere { width: 150px; height: 150px; left: 42px; }
+
+      .features-page,
+      .pricing-page,
+      .footer-page {
+        padding: 70px 10px;
+      }
+
+      .features-heading h2,
+      .pricing-heading h2 {
+        font-size: 44px;
+      }
+
+      .features-heading p,
+      .pricing-heading p {
+        font-size: 17px;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-card {
+        min-height: 360px;
+      }
+
+      .pricing-control-block,
+      .control-group {
+        width: 100%;
+      }
+
+      .control-btn {
+        flex: 1;
+        min-width: 0;
+        padding: 0 10px;
+      }
+
+      .pricing-card { min-height: 500px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page-bg">
+    <section class="hero-shell">
+      <nav class="hero-nav">
+        <div class="brand">
+          <span class="logo"></span>
+          <span>DataForge</span>
+        </div>
+
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#footer">Contact</a>
+        </div>
+
+        <button class="signup-btn" type="button">Sign up for free</button>
+      </nav>
+
+      <div class="hero-copy">
+        <div class="pill">
+          <span class="pill-dot"></span>
+          <span>AI Data Automation</span>
+        </div>
+
+        <h1>
+          <span class="headline-main">
+            <span class="typing-word" id="typingWord">Clean</span> data
+          </span>
+          <em>without the chaos</em>
+        </h1>
+
+        <p>
+          DataForge AI turns scattered spreadsheets, APIs, and databases into
+          clean, validated, audit-ready workflows.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn primary">Explore Platform</button>
+          <button class="btn">View Pricing</button>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-card">
+          <div class="big-sphere"></div>
+          <div class="small-sphere"></div>
+
+          <div class="product-block">
+            <div class="product-name">DataForge</div>
+            <div class="chip"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="features-page" id="features">
+    <div class="features-inner">
+      <div class="features-heading">
+        <div class="section-tag">What DataForge does</div>
+
+        <h2>
+          One platform for data work
+          <span>from messy to ready</span>
+        </h2>
+
+        <p>
+          DataForge helps teams clean, modify, validate, and automate data
+          without switching between spreadsheets, scripts, and manual checks.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-top">
+            <div class="feature-number">01</div>
+            <div class="feature-icon"></div>
+          </div>
+          <div class="feature-bottom">
+            <h3>Clean messy files</h3>
+            <p>Remove duplicates, fix blanks, correct formats, and prepare raw spreadsheets for real use.</p>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-top">
+            <div class="feature-number">02</div>
+            <div class="feature-icon"></div>
+          </div>
+          <div class="feature-bottom">
+            <h3>Modify data fast</h3>
+            <p>Rename columns, merge fields, split values, and reshape datasets without formula stress.</p>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-top">
+            <div class="feature-number">03</div>
+            <div class="feature-icon"></div>
+          </div>
+          <div class="feature-bottom">
+            <h3>Validate quality</h3>
+            <p>Check rows against rules, required fields, allowed values, and business logic before export.</p>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-top">
+            <div class="feature-number">04</div>
+            <div class="feature-icon"></div>
+          </div>
+          <div class="feature-bottom">
+            <h3>Automate workflows</h3>
+            <p>Save repeated cleaning steps as reusable flows for dashboards, reports, and team operations.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing-page" id="pricing">
+    <div class="pricing-inner">
+      <div class="pricing-top">
+        <div class="pricing-heading">
+          <div class="section-tag">Smart pricing</div>
+
+          <h2>
+            Pay for the workflow
+            <span>not the confusion</span>
+          </h2>
+
+          <p>
+            Switch billing and currency instantly. Prices are calculated from a
+            pricing matrix with annual discount and regional tariff values.
+          </p>
+        </div>
+
+        <div class="pricing-controls">
+          <div class="pricing-control-block">
+            <span class="control-label">Billing</span>
+            <div class="control-group">
+              <button class="control-btn is-active" data-billing="monthly" type="button">Monthly</button>
+              <button class="control-btn" data-billing="annual" type="button">Annual</button>
+            </div>
+          </div>
+
+          <div class="pricing-control-block">
+            <span class="control-label">Currency</span>
+            <div class="control-group">
+              <button class="control-btn is-active" data-currency="USD" type="button">USD</button>
+              <button class="control-btn" data-currency="INR" type="button">INR</button>
+              <button class="control-btn" data-currency="EUR" type="button">EUR</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="pricing-card">
+          <div class="plan-badge">For students and small teams</div>
+          <h3 class="plan-name">Starter</h3>
+          <p class="plan-copy">Clean and modify everyday spreadsheets with guided AI checks.</p>
+
+          <div class="price-row">
+            <div class="amount" data-price="starter">$29</div>
+            <div class="period">/ month</div>
+          </div>
+
+          <div class="savings-line" data-saving="starter"></div>
+
+          <ul class="plan-list">
+            <li>10,000 rows per month</li>
+            <li>CSV and spreadsheet upload</li>
+            <li>Duplicate and blank value fixing</li>
+            <li>Basic validation rules</li>
+          </ul>
+
+          <button class="plan-button" type="button">Start cleaning</button>
+        </article>
+
+        <article class="pricing-card featured">
+          <div class="plan-badge">Best for hackathon demo</div>
+          <h3 class="plan-name">Growth</h3>
+          <p class="plan-copy">Automate repeated cleaning flows and validate data before reports.</p>
+
+          <div class="price-row">
+            <div class="amount" data-price="growth">$79</div>
+            <div class="period">/ month</div>
+          </div>
+
+          <div class="savings-line" data-saving="growth"></div>
+
+          <ul class="plan-list">
+            <li>100,000 rows per month</li>
+            <li>Reusable cleaning workflows</li>
+            <li>Schema drift detection</li>
+            <li>Audit history and approvals</li>
+          </ul>
+
+          <button class="plan-button" type="button">Choose Growth</button>
+        </article>
+
+        <article class="pricing-card">
+          <div class="plan-badge">For advanced teams</div>
+          <h3 class="plan-name">Scale</h3>
+          <p class="plan-copy">Connect live sources, monitor quality, and export clean data into systems.</p>
+
+          <div class="price-row">
+            <div class="amount" data-price="scale">$199</div>
+            <div class="period">/ month</div>
+          </div>
+
+          <div class="savings-line" data-saving="scale"></div>
+
+          <ul class="plan-list">
+            <li>1M rows per month</li>
+            <li>API and database connectors</li>
+            <li>Advanced anomaly detection</li>
+            <li>Priority workflow support</li>
+          </ul>
+
+          <button class="plan-button" type="button">Scale workflows</button>
+        </article>
+      </div>
+
+      <p class="pricing-note">
+        Annual billing applies a 20% discount. Currency conversion includes a small regional tariff variable.
+      </p>
+    </div>
+  </section>
+
+  <footer class="footer-page" id="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>Contact us</h3>
+          <a href="#">Customer support</a>
+          <a href="#">Service guarantee</a>
+          <a href="#">Request a demo</a>
+
+          <div class="social-row">
+            <span class="social">in</span>
+            <span class="social">X</span>
+            <span class="social">YT</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>About</h3>
+          <a href="#">About DataForge</a>
+          <a href="#">Careers</a>
+          <a href="#">Terms & Conditions</a>
+          <a href="#">Privacy Statement</a>
+          <a href="#">Accessibility</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Other services</h3>
+          <a href="#">Data validation</a>
+          <a href="#">Workflow automation</a>
+          <a href="#">Schema monitoring</a>
+          <a href="#">API connectors</a>
+          <a href="#">Security</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Payment methods</h3>
+          <div class="mini-badges">
+            <span class="pay-badge">VISA</span>
+            <span class="pay-badge">MC</span>
+            <span class="pay-badge">UPI</span>
+            <span class="pay-badge">AMEX</span>
+            <span class="pay-badge">NET</span>
+            <span class="pay-badge">BANK</span>
+          </div>
+
+          <h3 style="margin-top: 38px;">Our partners</h3>
+          <div class="partner-row">
+            <div class="partner"><span>Google</span> Cloud</div>
+            <div class="partner">Snowflake</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-awards">
+        <div class="award-row">
+          <div class="award">
+            <span class="award-mark">IF</span>
+            <span>iF Design Award 2026</span>
+          </div>
+
+          <div class="award">
+            <span class="award-mark">GD</span>
+            <span>Good Design Award 2026</span>
+          </div>
+
+          <div class="award">
+            <span class="award-mark">AI</span>
+            <span>AI Data Platform of the Year</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="copyright">
+        Copyright © 2026 DataForge AI. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const typingWord = document.getElementById("typingWord");
+    const words = ["Clean", "Modify"];
+
+    let wordIndex = 0;
+    let letterIndex = words[wordIndex].length;
+    let deleting = true;
+
+    function typeLoop() {
+      const currentWord = words[wordIndex];
+
+      if (deleting) {
+        letterIndex--;
+        typingWord.textContent = currentWord.slice(0, letterIndex);
+
+        if (letterIndex === 0) {
+          deleting = false;
+          wordIndex = (wordIndex + 1) % words.length;
+        }
+      } else {
+        const nextWord = words[wordIndex];
+        letterIndex++;
+        typingWord.textContent = nextWord.slice(0, letterIndex);
+
+        if (letterIndex === nextWord.length) {
+          deleting = true;
+          setTimeout(typeLoop, 1200);
+          return;
+        }
+      }
+
+      setTimeout(typeLoop, deleting ? 70 : 95);
+    }
+
+    setTimeout(typeLoop, 1000);
+
+    const priceMatrix = {
+      starter: 29,
+      growth: 79,
+      scale: 199
+    };
+
+    const currencyMatrix = {
+      USD: { symbol: "$", rate: 1, tariff: 0 },
+      INR: { symbol: "₹", rate: 83, tariff: 0.08 },
+      EUR: { symbol: "€", rate: 0.92, tariff: 0.04 }
+    };
+
+    const annualDiscount = 0.2;
+
+    let activeBilling = "monthly";
+    let activeCurrency = "USD";
+
+    const billingButtons = document.querySelectorAll("[data-billing]");
+    const currencyButtons = document.querySelectorAll("[data-currency]");
+    const priceNodes = document.querySelectorAll("[data-price]");
+    const savingNodes = document.querySelectorAll("[data-saving]");
+
+    function formatPrice(value, currency) {
+      const rounded = currency === "INR" ? Math.round(value / 10) * 10 : Math.round(value);
+      return currencyMatrix[currency].symbol + rounded.toLocaleString("en-IN");
+    }
+
+    function calculatePrice(tier, billing, currency) {
+      const base = priceMatrix[tier];
+      const region = currencyMatrix[currency];
+      const billingMultiplier = billing === "annual" ? 1 - annualDiscount : 1;
+      return base * region.rate * (1 + region.tariff) * billingMultiplier;
+    }
+
+    function updateButtonStates() {
+      billingButtons.forEach((button) => {
+        button.classList.toggle("is-active", button.dataset.billing === activeBilling);
+      });
+
+      currencyButtons.forEach((button) => {
+        button.classList.toggle("is-active", button.dataset.currency === activeCurrency);
+      });
+    }
+
+    function updatePrices() {
+      updateButtonStates();
+
+      priceNodes.forEach((node) => {
+        const tier = node.dataset.price;
+        const nextPrice = calculatePrice(tier, activeBilling, activeCurrency);
+
+        node.classList.add("is-changing");
+
+        setTimeout(() => {
+          node.textContent = formatPrice(nextPrice, activeCurrency);
+          node.classList.remove("is-changing");
+        }, 160);
+      });
+
+      savingNodes.forEach((node) => {
+        const tier = node.dataset.saving;
+
+        if (activeBilling === "annual") {
+          const monthly = calculatePrice(tier, "monthly", activeCurrency);
+          const annual = calculatePrice(tier, "annual", activeCurrency);
+          const saved = monthly - annual;
+          node.textContent = "You save " + formatPrice(saved, activeCurrency) + " every month";
+        } else {
+          node.textContent = "Annual billing saves 20%";
+        }
+      });
+    }
+
+    billingButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeBilling = button.dataset.billing;
+        updatePrices();
+      });
+    });
+
+    currencyButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeCurrency = button.dataset.currency;
+        updatePrices();
+      });
+    });
+
+    updatePrices();
+  </script>
+</body>
+</html>
